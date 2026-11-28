@@ -1,0 +1,14 @@
+{
+  "name": "personal-expense-tracker",
+  "version": "1.0.0",
+  "description": "A desktop application for tracking personal income and expenses, built with Electron.js",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "zohana-06",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "latest"
+  }
+}

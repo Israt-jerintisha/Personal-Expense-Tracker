@@ -1,0 +1,244 @@
+gi<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">৳</span>
+        <span class="brand-name">ExpenseTracker</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-button active" data-page="dashboard">Dashboard</button>
+        <button class="nav-button" data-page="add">Add Transaction</button>
+        <button class="nav-button" data-page="transactions">Transactions</button>
+        <button class="nav-button" data-page="summary">Summary</button>
+      </nav>
+
+      <p class="sidebar-footer">Your data is saved on this computer.</p>
+    </aside>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="content">
+
+      <header class="page-header">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSubtitle" class="page-subtitle">Your money at a glance</p>
+      </header>
+
+      <!-- ---------- PAGE 1: DASHBOARD ---------- -->
+      <section id="page-dashboard" class="page">
+
+        <div class="card-grid">
+          <div class="stat-card">
+            <p class="stat-label">Total Balance</p>
+            <p id="totalBalanceText" class="stat-value">৳ 0.00</p>
+            <p class="stat-note">All income minus all expenses</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Total Income</p>
+            <p id="totalIncomeText" class="stat-value income">৳ 0.00</p>
+            <p class="stat-note">All time</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Total Expenses</p>
+            <p id="totalExpensesText" class="stat-value expense">৳ 0.00</p>
+            <p class="stat-note">All time</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Remaining Balance</p>
+            <p id="remainingBalanceText" class="stat-value">৳ 0.00</p>
+            <p class="stat-note">This month's income minus expenses</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Recent Transactions</h2>
+            <button id="viewAllButton" class="button small">View all</button>
+          </div>
+
+          <p id="recentEmpty" class="empty-message hidden">
+            No transactions yet. Use "Add Transaction" to record your first one.
+          </p>
+
+          <div id="recentTableWrapper" class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th class="align-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ---------- PAGE 2: ADD / EDIT TRANSACTION ---------- -->
+      <section id="page-add" class="page hidden">
+        <div class="panel form-panel">
+          <h2 id="formHeading">New Transaction</h2>
+
+          <form id="transactionForm" novalidate>
+            <div class="form-grid">
+
+              <div class="form-field full-width">
+                <label for="titleInput">Title</label>
+                <input id="titleInput" type="text" maxlength="60" placeholder="e.g. Lunch at campus cafe">
+              </div>
+
+              <div class="form-field">
+                <label for="amountInput">Amount (৳)</label>
+                <input id="amountInput" type="number" min="0.01" step="0.01" placeholder="e.g. 250.50">
+              </div>
+
+              <div class="form-field">
+                <label for="typeInput">Type</label>
+                <select id="typeInput">
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="categoryInput">Category</label>
+                <select id="categoryInput"></select>
+              </div>
+
+              <div class="form-field">
+                <label for="dateInput">Date</label>
+                <input id="dateInput" type="date">
+              </div>
+
+              <div class="form-field full-width">
+                <label for="descriptionInput">Description (optional)</label>
+                <textarea id="descriptionInput" rows="3" maxlength="200" placeholder="Any extra details..."></textarea>
+              </div>
+
+            </div>
+
+            <p id="formError" class="form-error"></p>
+
+            <div class="form-actions">
+              <button id="saveButton" type="submit" class="button primary">Save Transaction</button>
+              <button id="cancelEditButton" type="button" class="button hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---------- PAGE 3: ALL TRANSACTIONS ---------- -->
+      <section id="page-transactions" class="page hidden">
+        <div class="panel">
+
+          <div class="toolbar">
+            <input id="searchInput" type="text" class="toolbar-search" placeholder="Search by title...">
+
+            <select id="typeFilter">
+              <option value="all">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+
+            <select id="categoryFilter">
+              <option value="all">All Categories</option>
+            </select>
+
+            <select id="sortSelect">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </div>
+
+          <p id="resultCount" class="result-count"></p>
+
+          <p id="transactionsEmpty" class="empty-message hidden"></p>
+
+          <div id="transactionsTableWrapper" class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th class="align-right">Amount</th>
+                  <th class="align-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsBody"></tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ---------- PAGE 4: MONTHLY SUMMARY ---------- -->
+      <section id="page-summary" class="page hidden">
+
+        <div class="panel month-picker">
+          <label for="summaryMonthInput">Choose month</label>
+          <input id="summaryMonthInput" type="month">
+        </div>
+
+        <div class="card-grid three">
+          <div class="stat-card">
+            <p class="stat-label">Monthly Income</p>
+            <p id="monthIncomeText" class="stat-value income">৳ 0.00</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Monthly Expenses</p>
+            <p id="monthExpensesText" class="stat-value expense">৳ 0.00</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Monthly Remaining Balance</p>
+            <p id="monthRemainingText" class="stat-value">৳ 0.00</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Expenses by Category</h2>
+          <p id="breakdownEmpty" class="empty-message hidden">No expenses recorded for this month.</p>
+          <div id="breakdownList" class="breakdown-list"></div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Small message that appears after adding, editing or deleting -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Delete confirmation window -->
+  <div id="confirmOverlay" class="overlay hidden">
+    <div class="modal">
+      <h3>Delete this transaction?</h3>
+      <p id="confirmText" class="modal-text"></p>
+      <div class="modal-actions">
+        <button id="confirmCancelButton" class="button">Cancel</button>
+        <button id="confirmDeleteButton" class="button danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
