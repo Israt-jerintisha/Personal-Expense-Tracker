@@ -38,7 +38,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
 ## Step 1: Create a repository on GitHub
 
-1. Go to https://github.com and sign in (username: `zohana-06`).
+1. Go to https://github.com and sign in (username: `Israt-jerintisha`).
 2. Click the **+** in the top-right corner, then **New repository**.
 3. **Repository name:** `Personal-Expense-Tracker`
 4. **Description (optional):** `A desktop expense tracker built with Electron.js`
@@ -46,7 +46,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 6. **Important:** do **not** tick "Add a README file", "Add .gitignore" or "Choose a license". Your project already has these, and an empty repository avoids conflicts when you push.
 7. Click **Create repository**.
 8. Leave the page open. It shows your repository address:
-   `https://github.com/zohana-06/Personal-Expense-Tracker.git`
+   `https://github.com/Israt-jerintisha/Personal-Expense-Tracker.git`
 
 ## Step 2: Open your project folder in VS Code
 
@@ -126,7 +126,7 @@ git commit -m "Initial commit: Personal Expense Tracker"
 
 ```
 git branch -M main
-git remote add origin https://github.com/zohana-06/Personal-Expense-Tracker.git
+git remote add origin https://github.com/Israt-jerintisha/Personal-Expense-Tracker.git
 ```
 **What they do:**
 - `git branch -M main` names your main branch `main` (the name GitHub expects).
@@ -149,7 +149,7 @@ The first time, a window may open asking you to sign in to GitHub. Choose **Sign
 
 ## Step 12: Verify the upload
 
-1. Open https://github.com/zohana-06/Personal-Expense-Tracker in your browser and **refresh** the page.
+1. Open https://github.com/Israt-jerintisha/Personal-Expense-Tracker in your browser and **refresh** the page.
 2. Check that you can see all files: `main.js`, `preload.js`, `index.html`, `style.css`, `renderer.js`, `package.json`, `README.md`, `.gitignore`, and the `docs` and `screenshots` folders.
 3. Check that there is **no** `node_modules` folder.
 4. Scroll down: your `README.md` is displayed under the file list, with the screenshots.
@@ -204,7 +204,7 @@ To show an image in README, use: `![Dashboard](screenshots/dashboard.png)`
 |---|---|
 | `fatal: not a git repository` | You are in the wrong folder, or you skipped `git init`. Check with `dir` and `cd` into the project folder. |
 | `nothing to commit` | Nothing has changed since the last commit. That is fine. |
-| `error: remote origin already exists` | You already ran the `remote add` command. Fix the address with `git remote set-url origin https://github.com/zohana-06/Personal-Expense-Tracker.git`. |
+| `error: remote origin already exists` | You already ran the `remote add` command. Fix the address with `git remote set-url origin https://github.com/Israt-jerintisha/Personal-Expense-Tracker.git`. |
 | `! [rejected] main -> main (fetch first)` | The GitHub repo is not empty (for example it was created with a README). Easiest fix: delete the GitHub repo and create a new empty one. |
 | `Author identity unknown` | Do step B (`git config --global user.name` and `user.email`). |
 | `src refspec main does not match any` | You have not made a commit yet. Run `git add .` and `git commit -m "..."` first. |
