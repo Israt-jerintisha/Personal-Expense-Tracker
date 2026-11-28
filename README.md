@@ -1,21 +1,23 @@
 # Personal Expense Tracker
 
-A desktop application for recording income and expenses, built with Electron.js, Node.js, HTML, CSS and vanilla JavaScript. It works completely offline and saves your data on your own computer.
+A desktop application for recording income and expenses, built with Electron.js, Node.js, HTML, CSS, and vanilla JavaScript. It works completely offline and saves your data locally on your computer.
 
 ## Description
 
-Personal Expense Tracker helps a student or any individual keep track of where their money comes from and where it goes. You can add income and expense transactions, organize them by category, search and filter them, and see monthly summaries with a category-wise spending chart. All amounts are shown in Bangladeshi Taka (৳).
+Personal Expense Tracker helps students and individuals manage their personal finances. Users can record income and expenses, organize transactions by category, search and filter records, and view monthly summaries with a category-wise spending chart.
+
+All amounts are displayed in Bangladeshi Taka (৳).
 
 ## Features
 
-- **Dashboard:** Total Balance, Total Income, Total Expenses, Remaining Balance (this month) and the 5 most recent transactions. All figures update automatically.
-- **Add transactions:** title, amount, type (Income or Expense), category, date and an optional description.
-- **Categories:** Food, Transportation, Education, Shopping, Entertainment, Bills, Healthcare, Others.
-- **Manage transactions:** view all, edit, delete (with a confirmation box), search by title, filter by type and category, sort by date (newest or oldest first).
-- **Monthly summary:** monthly income, expenses and remaining balance for any month, plus a category-wise expense breakdown with a simple bar chart.
-- **Persistent storage:** data is saved to a JSON file and is still there after closing and reopening the app.
-- **Input validation:** empty titles, missing or negative amounts, zero, too many decimal places and invalid dates are rejected with a clear message.
-- **Secure Electron setup:** `contextIsolation: true`, `nodeIntegration: false`, a preload script that exposes only two functions, and a Content Security Policy.
+- **Dashboard:** Displays total balance, total income, total expenses, remaining balance for the current month, and the five most recent transactions.
+- **Add Transactions:** Add income or expenses with a title, amount, category, date, and optional description.
+- **Categories:** Food, Transportation, Education, Shopping, Entertainment, Bills, Healthcare, and Others.
+- **Manage Transactions:** View, edit, and delete transactions. Search by title, filter by type or category, and sort by date.
+- **Monthly Summary:** View monthly income, expenses, remaining balance, and category-wise expense breakdown with a bar chart.
+- **Persistent Storage:** Transaction data is saved in a JSON file and remains available after closing and reopening the application.
+- **Input Validation:** Checks for empty titles, missing or invalid amounts, negative values, zero amounts, excessive decimal places, and invalid dates.
+- **Secure Electron Setup:** Uses `contextIsolation: true`, `nodeIntegration: false`, a preload script with limited exposed functions, and a Content Security Policy.
 
 ## Technologies Used
 
@@ -23,72 +25,97 @@ Personal Expense Tracker helps a student or any individual keep track of where t
 - Node.js and npm
 - HTML5
 - CSS3
-- JavaScript (vanilla, no frameworks)
+- JavaScript (Vanilla JavaScript)
 
 ## Installation
 
-1. Install [Node.js](https://nodejs.org) (LTS version). Check it with `node -v` and `npm -v`.
+1. Install the LTS version of [Node.js](https://nodejs.org).
 2. Download or clone this repository.
-3. Open a terminal in the project folder and run:
+3. Open a terminal inside the project folder.
+4. Install the required dependencies:
 
-```
+```bash
 npm install
 ```
 
 ## How to Run
 
-```
+Run the following command from the project folder:
+
+```bash
 npm start
 ```
 
-> **Windows note:** if PowerShell says "running scripts is disabled", run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use `npm.cmd install` and `npm.cmd start` instead.
+**Windows Note:** If PowerShell reports that script execution is disabled, you can use `npm.cmd install` and `npm.cmd start` instead.
 
-## Where is my data saved?
+## Where Is My Data Saved?
 
-In a file named `transactions.json` inside the app's data folder. On Windows this is normally `C:\Users\<your name>\AppData\Roaming\personal-expense-tracker\`. Delete that file if you want to start again with no transactions.
+The application stores transaction data in a file named `transactions.json` inside Electron's application data folder.
+
+On Windows, the location is normally:
+
+```text
+C:\Users\<your-name>\AppData\Roaming\personal-expense-tracker\
+```
+
+Deleting this file will remove the locally saved transaction data.
 
 ## Project Structure
 
-```
+```text
 Personal-Expense-Tracker/
-├── package.json     # project information and the start script
-├── main.js          # Electron main process: creates the window, loads and saves the data file
-├── preload.js       # secure bridge: exposes only loadTransactions and saveTransactions to the page
-├── index.html       # structure of the interface (sidebar and four pages)
-├── style.css        # dark theme and layout
-├── renderer.js      # all application logic (add, edit, delete, search, filters, totals, summary)
-├── README.md        # this file
-├── .gitignore       # files Git should not upload
-├── docs/            # GitHub upload guide and viva preparation PDF
-└── screenshots/     # images used in this README
+├── package.json
+├── main.js
+├── preload.js
+├── index.html
+├── style.css
+├── renderer.js
+├── README.md
+├── .gitignore
+├── docs/
+│   └── Project documentation and viva preparation
+└── screenshots/
+    ├── dashboard.png
+    ├── add-transaction.png
+    ├── transactions.png
+    └── summary.png
 ```
 
 ## Screenshots
 
 ### Dashboard
+
 ![Dashboard](screenshots/dashboard.png)
 
 ### Add Transaction
+
 ![Add Transaction](screenshots/add-transaction.png)
 
 ### Transactions
+
 ![Transactions](screenshots/transactions.png)
 
 ### Monthly Summary
-![Summary](screenshots/summary.png)
+
+![Monthly Summary](screenshots/summary.png)
 
 ## Future Improvements
 
-- Separate categories for income (Salary, Allowance, Gift).
-- Set a monthly budget per category and warn when it is exceeded.
-- Export transactions to a CSV file.
-- Pie or line charts for spending trends.
-- Recurring transactions (for example monthly rent).
-- Password lock for the app.
-- Packaging as an installable Windows program.
+- Separate income categories such as Salary, Allowance, and Gift.
+- Monthly budgets for individual categories.
+- Export transactions to CSV files.
+- Additional charts for spending trends.
+- Recurring transactions.
+- Password protection.
+- Packaging as an installable Windows application.
 
 ## Author
 
-**Zohana**
-Computer Science and Engineering student, Bangladesh Army University of Science and Technology (BAUST), Saidpur, Bangladesh
-GitHub: [zohana-06](https://github.com/zohana-06)
+**Israt Jerin Tisha**
+
+Computer Science and Engineering (CSE) Student  
+Bangladesh Army University of Science and Technology (BAUST), Saidpur, Bangladesh
+
+GitHub: [Israt-jerintisha](https://github.com/Israt-jerintisha)
+
+
