@@ -6,7 +6,7 @@
   "scripts": {
     "start": "electron ."
   },
-  "author": "zohana-06",
+ "author": "Israt Jerin Tisha",
   "license": "MIT",
   "devDependencies": {
     "electron": "latest"
